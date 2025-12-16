@@ -19,6 +19,9 @@
 
 # production
 /build
+/downloads
+/.ipynb_checkpoints
+/temp_audio
 
 # misc
 .DS_Store
