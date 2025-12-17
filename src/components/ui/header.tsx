@@ -14,10 +14,6 @@ export const Header = () => {
                             className="text-sm font-medium text-red-900 no-underline transition-colors">
                             History
                         </Link>
-                        <Link href="/history/testId"
-                            className="text-sm font-medium text-red-900 no-underline transition-colors">
-                            History Item
-                        </Link>
                     </div>
                 </div>
             </nav>
