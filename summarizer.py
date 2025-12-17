@@ -5,9 +5,9 @@ import ffmpeg
 from moviepy import VideoFileClip
 import ollama
 from ollama import Client
-
+#для ИИ от гугл
 client = Client(host='http://localhost:11434')
-
+#скачивание
 def download_video(url: str, out_dir: str = "downloads") -> Path:
     outdirpath = Path(out_dir)
     outdirpath.mkdir(parents=True, exist_ok=True)
@@ -22,7 +22,7 @@ def download_video(url: str, out_dir: str = "downloads") -> Path:
         info = ydl.extract_info(url, download=True)
         filename = ydl.prepare_filename(info)
     return Path(filename)
-
+#получение аудио
 def extract_audio_to_wav(video_path: Path, out_wav: str = 'None', sr: int = 16000) -> Path:
     video_path = Path(video_path)
     if(out_wav) is None:
@@ -35,7 +35,7 @@ def extract_audio_to_wav(video_path: Path, out_wav: str = 'None', sr: int = 1600
     clip.close()
 
     return Path(tmp_audio)
-
+#транскрипция
 def transcribe_whisper(audio_path: Path, model_size: str = 'small', language = 'ru', task: str = 'transcribe') -> str:
     audio_path = Path(audio_path)
     model = whisper.load_model(model_size)
@@ -48,21 +48,19 @@ def transcribe_whisper(audio_path: Path, model_size: str = 'small', language = '
         )
         
     return result["text"]
-
+#суммаризация
 def summarize_text_russian(text):
     prompt = f"""Суммаризируй следующий текст на русском языке до 3000 символов. 
     Текст: {text}
-    
     Содержание:"""
     
     try:
-        # Send request to the model
         response = client.generate(
-            model='gemma3:1b',  # Your model name
+            model='gemma3:1b',
             prompt=prompt,
             options={
-                'temperature': 0.8,
-                'num_predict': 3072,
+                'temperature': 0.6,
+                'num_predict': 3000,
             }
         )
         
@@ -71,35 +69,16 @@ def summarize_text_russian(text):
     except Exception as e:
         print(f"Error during summarization: {e}")
         return None
-    
+#функция объединяющая все вышеимеющееся
 def summarize_pipeline(url: str):
     try:
-        # Download video
-        video_path = download_video(url)
-        print(f"Video downloaded: {video_path}")
-        
-        # Extract audio - returns the path to the created WAV file
-        audio_path = extract_audio_to_wav(video_path)
-        print(f"Audio extracted: {audio_path}")
-        
-        # Transcribe
-        transcript = transcribe_whisper(audio_path)
-        print(f"Transcript length: {len(transcript)} chars")
-        
-        # Summarize
+        video_path = download_video(url)       
+        audio_path = extract_audio_to_wav(video_path)       
+        transcript = transcribe_whisper(audio_path)      
         summary = summarize_text_russian(transcript)
-        print(f"Summary length: {len(summary) if summary else 0} chars")
         
-        # Return the expected format
         return {
             "summary": summary or "No summary generated"
         }
-        
-    except Exception as e:
-        print(f"Error in pipeline: {e}")
-        return {
-            "summary": f"Error: {str(e)}"
-        }
-
-# test string https://youtu.be/9R8GEtxO_BQ?si=l1WEvI11vSG0LIYV
-# shorts string https://youtube.com/shorts/FozR1nfkNZo?si=OzY5KBLE14JjG5Tc
+    finally:
+        print("smth went wrong HORRIBLY")

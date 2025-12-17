@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
+{/*Интерфейс для выдачи информации на сайт с БД*/}
 interface SummaryItem {
   id: number;
   url: string;
@@ -11,12 +12,13 @@ interface SummaryItem {
 }
 
 export default function History() {
-  const [items, setItems] = useState<SummaryItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<SummaryItem[]>([]);{/*это для элементов БД*/}
+  const [loading, setLoading] = useState(true);{/*статус загрузки ну и для ошибок*/}
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        {/*заполучение данных с сервера где БД*/}
         const response = await fetch("http://127.0.0.1:8000/api/history");
         const data = await response.json();
         setItems(data);
@@ -36,6 +38,7 @@ export default function History() {
           <h1 className="text-center text-3xl font-bold text-gray-900">
             History - All Summaries
           </h1>
+          {/*Отрисовка блоков под имеющиеся сумаризации*/}
             <div className="space-y-6">
               {items.map((item) => (
                 <div key={item.id} className="border border-gray-200 rounded-lg p-4">
@@ -52,7 +55,7 @@ export default function History() {
                       {new Date(item.created_at).toLocaleString()}
                     </span>
                   </div>
-
+                {/*кнопка перехода для просмотра информации о суммаризации*/}
                   <div className="mt-4 pt-4 border-t border-gray-200">
                     <Link href={`/history/${item.id}`}>
                       <Button className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors">
