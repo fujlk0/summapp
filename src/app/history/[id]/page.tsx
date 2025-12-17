@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-
+{/*интерфейс для элементов*/}
 interface SummaryItem {
   id: number;
   url: string;
@@ -22,7 +22,8 @@ export default function HistoryDetail() {
   useEffect(() => {
     const fetchItem = async () => {
       try {
-        const response = await fetch(`http://127.0.0.1:8000/api/history/${id}`);
+        {/*получение элемента по id*/}
+        const response = await fetch(`http://0.0.0.0:8000/api/history/${id}`);
         const data = await response.json();
         setItem(data);
       } finally {
@@ -42,6 +43,7 @@ export default function HistoryDetail() {
           <div className="space-y-8 rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
             <p className="text-center text-red-600">Error: {'Item not found'}</p>
             <Link href="/history">
+            {/*кнопка назад к суммаризациям*/}
               <Button className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors">
                 Back to History
               </Button>
@@ -51,8 +53,9 @@ export default function HistoryDetail() {
       </div>
     );
   }
-
+{/*вернет информацию о суммаризации*/}
   return (
+    
     <div className="flex-1 bg-gray-50">
       <div className="mx-auto max-w-4xl px-4 py-12">
         <div className="space-y-8 rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
